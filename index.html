@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local Growth Studio helps clothing brands build a stronger online presence through content and design.">
+  <title>Local Growth Studio — Content That Moves Culture</title>
+  <style>
+    :root{--black:#080808;--white:#fff;--muted:#a8a8a8;--line:#292929}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(12px);z-index:5}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em;font-size:13px}
+    .mark{width:38px;height:38px;border:1px solid white;display:grid;place-items:center;font-size:13px;letter-spacing:-.08em}
+    .navlinks{display:flex;gap:25px;color:#ccc;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+    .hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:90px 0}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#aaa}
+    h1{font-size:clamp(52px,8vw,104px);line-height:.88;letter-spacing:-.075em;margin:25px 0}
+    h1 span{color:#777}
+    .lead{font-size:17px;line-height:1.7;color:#c4c4c4;max-width:520px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{padding:15px 20px;border:1px solid white;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;display:inline-block}
+    .btn.primary{background:white;color:black}
+    .hero-art{min-height:390px;border:1px solid #333;position:relative;overflow:hidden;background:linear-gradient(145deg,#252525,#080808 65%)}
+    .hero-art:before{content:"LGS";position:absolute;font-size:clamp(120px,22vw,260px);font-weight:900;letter-spacing:-.12em;color:#ffffff0c;left:4%;top:18%}
+    .art-caption{position:absolute;left:25px;bottom:25px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#bbb}
+    .art-shape{position:absolute;width:55%;height:75%;right:8%;top:12%;border:1px solid #777;transform:rotate(12deg)}
+    .art-shape:after{content:"";position:absolute;inset:18px;border:1px solid #555}
+    section{padding:85px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+    h2{font-size:clamp(32px,5vw,58px);letter-spacing:-.06em;margin:12px 0 0}
+    .section-note{max-width:330px;color:#aaa;line-height:1.6;font-size:13px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{border:1px solid #333;padding:26px;min-height:190px}
+    .number{font-size:11px;color:#777;letter-spacing:.15em}
+    h3{font-size:21px;letter-spacing:-.04em;margin:35px 0 10px}
+    .service p,.sample p{font-size:13px;line-height:1.6;color:#aaa;margin:0}
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sample{min-height:330px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:#e9e9e9;color:#090909}
+    .sample:nth-child(2){background:#777;color:white}
+    .sample:nth-child(3){background:#bdbdbd}
+    .sample small{font-size:9px;letter-spacing:.2em;font-weight:800}
+    .sample strong{font-size:clamp(34px,4vw,55px);line-height:.9;letter-spacing:-.08em;max-width:240px;position:relative;z-index:1}
+    .sample p{color:inherit;opacity:.7;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .sample .circle{position:absolute;width:210px;height:210px;border:1px solid currentColor;border-radius:50%;right:-55px;top:70px;opacity:.45}
+    .sample .circle:after{content:"";position:absolute;inset:18px;border:1px solid currentColor;border-radius:50%}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .price{border:1px solid #333;padding:25px}
+    .price.featured{background:white;color:black}
+    .price h3{margin:18px 0}
+    .amount{font-size:38px;font-weight:900;letter-spacing:-.06em}
+    .price ul{padding-left:18px;color:#aaa;font-size:13px;line-height:2}
+    .featured ul{color:#555}
+    .price .btn{margin-top:15px}
+    .featured .btn{background:black;color:white;border-color:black}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .contact p{color:#aaa;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#888;font-size:11px;letter-spacing:.08em}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){
+      .navlinks{gap:12px;font-size:9px}.brand{font-size:10px}.hero{grid-template-columns:1fr;padding:65px 0;gap:35px}
+      .hero-art{min-height:270px}.services,.portfolio,.pricing{grid-template-columns:1fr}
+      .sample{min-height:270px}.section-head{display:block}.section-note{margin-top:15px}
+      .contact{grid-template-columns:1fr}
+    }
+    @media(max-width:430px){.navlinks a:nth-child(2){display:none}.nav{height:66px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="mark">LGS</span><span>LOCAL GROWTH STUDIO</span></a>
+      <div class="navlinks"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Independent creative studio · South Africa</div>
+      <h1>CONTENT<br>THAT MOVES<br><span>CULTURE.</span></h1>
+      <p class="lead">We help clothing brands show up with confidence through sharp visual content, clean design and thoughtful social media creative.</p>
+      <div class="actions"><a class="btn primary" href="#contact">Start a project ↗</a><a class="btn" href="#work">View concept work</a></div>
+    </div>
+    <div class="hero-art" aria-label="Abstract black and white LGS brand artwork">
+      <div class="art-shape"></div><div class="art-caption">Build your brand. Stand out.</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">What we do</div><h2>CREATIVE THAT<br>BUILDS BRANDS.</h2></div><p class="section-note">Practical creative support for emerging clothing labels and independent fashion businesses.</p></div>
+      <div class="services">
+        <article class="service"><div class="number">01 / DESIGN</div><h3>Social media design</h3><p>Promotional posts, launch graphics and campaign layouts made to keep your feed consistent.</p></article>
+        <article class="service"><div class="number">02 / CONTENT</div><h3>Content creation</h3><p>Creative concepts and short-form content ideas to help present your products clearly.</p></article>
+        <article class="service"><div class="number">03 / STRATEGY</div><h3>Brand presence</h3><p>Simple content planning and visual direction that gives your brand a recognisable voice.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Selected concepts</div><h2>MADE TO<br>MAKE AN IMPACT.</h2></div><p class="section-note">These are fictional portfolio concepts created to demonstrate our visual direction. They are not client projects.</p></div>
+      <div class="portfolio">
+        <article class="sample"><small>CONCEPT 01 / STREETWEAR</small><span class="circle"></span><strong>FORM<br>FOLLOWS<br>YOU.</strong><p>Fictional campaign · FORM / STUDIO</p></article>
+        <article class="sample"><small>CONCEPT 02 / PRODUCT</small><span class="circle"></span><strong>THE<br>EVERYDAY<br>UNIFORM.</strong><p>Fictional campaign · FORM / STUDIO</p></article>
+        <article class="sample"><small>CONCEPT 03 / COLLECTION</small><span class="circle"></span><strong>NEW SEASON.<br>SAME<br>STANDARD.</strong><p>Fictional campaign · FORM / STUDIO</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Introductory offers</div><h2>SIMPLE STARTING<br>POINTS.</h2></div><p class="section-note">Starter prices for early projects. Final scope and delivery dates are agreed before work begins.</p></div>
+      <div class="pricing">
+        <article class="price"><div class="eyebrow">Starter</div><h3>3 promotional designs</h3><div class="amount">R100</div><ul><li>Three social graphics</li><li>One revision round</li><li>Digital delivery</li></ul><a class="btn" href="#contact">Enquire</a></article>
+        <article class="price featured"><div class="eyebrow">Most popular</div><h3>5 social designs</h3><div class="amount">R180</div><ul><li>Five social graphics</li><li>One revision round</li><li>Consistent visual style</li></ul><a class="btn" href="#contact">Enquire</a></article>
+        <article class="price"><div class="eyebrow">Content pack</div><h3>8 designs + captions</h3><div class="amount">R300</div><ul><li>Eight social graphics</li><li>Caption suggestions</li><li>One revision round</li></ul><a class="btn" href="#contact">Enquire</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div><div class="eyebrow">Let's work together</div><h2>LET'S GROW<br>YOUR BRAND.</h2></div>
+      <div><p>Have a clothing brand or a new collection on the way? Tell us what you're building and what kind of content you need.</p><p><strong>Instagram:</strong> @localgrowthstudio <em>(create this account before publishing)</em></p><p><strong>Email:</strong> Add your business email before publishing.</p><a class="btn primary" href="https://www.instagram.com/" target="_blank" rel="noopener">Find us on Instagram ↗</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© LOCAL GROWTH STUDIO</span><span>CONTENT THAT MOVES CULTURE.</span><span>BLACK / WHITE / BUILT TO GROW</span></div></footer>
+</body>
+</html>
